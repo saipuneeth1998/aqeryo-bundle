@@ -1,0 +1,51 @@
+name: Fetch media for reels
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: media-assets
+      - name: Download stock clips and music
+        run: |
+          mkdir -p media/stock media/music
+          python3 - <<'PY'
+          import json, urllib.request, os
+          m = json.load(open('media/manifest.json'))
+          hdr = {'User-Agent': 'Mozilla/5.0'}
+          for k, u in list(m['clips'].items()):
+              p = f'media/stock/{k}.mp4'
+              if not os.path.exists(p):
+                  try: open(p, 'wb').write(urllib.request.urlopen(urllib.request.Request(u, headers=hdr), timeout=120).read()); print('ok', k)
+                  except Exception as e: print('FAIL', k, e)
+          for k, u in m['music'].items():
+              p = f'media/music/{k}.mp3'
+              if not os.path.exists(p):
+                  try: open(p, 'wb').write(urllib.request.urlopen(urllib.request.Request(u, headers=hdr), timeout=120).read()); print('ok', k)
+                  except Exception as e: print('FAIL', k, e)
+          PY
+      - name: Generate voiceovers (Kokoro, Apache-2.0)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg > /dev/null
+          pip install -q "kokoro>=0.9.4" soundfile
+          mkdir -p media/vo
+          python3 - <<'PY'
+          import json, soundfile as sf, numpy as np
+          from kokoro import KPipeline
+          m = json.load(open('media/manifest.json'))
+          pipes = {}
+          for v in m['voices']:
+              lang = v[0]
+              pipes.setdefault(lang, KPipeline(lang_code=lang))
+              for k, text in m['vo'].items():
+                  audio = [a for _, _, a in pipes[lang](text, voice=v, speed=1.05)]
+                  sf.write(f'media/vo/{k}-{v}.wav', np.concatenate(audio), 24000); print('vo', k, v)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "aqeryo-bot"; git config user.email "support@aqeryo.com"
+          git add media && git commit -m "Fetched reel media" && git push || echo "nothing to commit"
