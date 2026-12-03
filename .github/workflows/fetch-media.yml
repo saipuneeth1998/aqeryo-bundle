@@ -45,6 +45,7 @@ jobs:
               lang = v[0]
               pipes.setdefault(lang, KPipeline(lang_code=lang))
               for k, text in m['vo'].items():
+                  if __import__('os').path.exists(f'media/vo/{k}-{v}.wav'): continue
                   audio = [a for _, _, a in pipes[lang](text, voice=v, speed=1.05)]
                   sf.write(f'media/vo/{k}-{v}.wav', np.concatenate(audio), 24000); print('vo', k, v)
           PY

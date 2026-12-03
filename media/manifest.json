@@ -28,11 +28,21 @@
   "m4": "https://cdn.pixabay.com/audio/2025/09/23/audio_1b6f4de1c4.mp3",
   "m5": "https://cdn.pixabay.com/audio/2026/10/27/audio_fe1a028110.mp3"
  },
- "voices": ["am_michael", "af_heart", "am_fenrir", "bf_emma"],
+ "voices": [
+  "am_michael",
+  "af_heart",
+  "am_fenrir",
+  "bf_emma",
+  "bm_george"
+ ],
  "vo": {
   "salary": "Salary comes in on the first. By the twentieth, it's gone. Not because you earn too little, but because no rupee has a job. Split it fifty, thirty, twenty, and see what's left to spend, every day. The AQERYO Salary Budget Planner. Link in bio.",
   "minimum": "Paying only the minimum on your credit card? At forty two percent a year, that balance barely moves. List every loan and card, pay the highest interest first, and see the exact month you'll be debt free. The AQERYO Debt-Free Planner. Link in bio.",
   "combo": "Budget your salary. Clear your debt. Do both, with one simple plan. Two Google Sheets, two printable planners, made for India. The AQERYO Money Planner Combo, just one ninety nine. Link in bio.",
-  "datefree": "Do you know the month you'll finally be debt free? Most people with EMIs don't. Add your loans and cards once, and the planner shows your payoff order, your debt free date, and the interest you save. The AQERYO Debt-Free Planner. Link in bio."
+  "datefree": "Do you know the month you'll finally be debt free? Most people with EMIs don't. Add your loans and cards once, and the planner shows your payoff order, your debt free date, and the interest you save. The AQERYO Debt-Free Planner. Link in bio.",
+  "where": "Rent, EMIs, food delivery, subscriptions. Every month your salary disappears, and you don't know where. Log every spend in five seconds, and see planned versus actual for every category. The AQERYO Salary Budget Planner. Link in bio.",
+  "avalanche": "Avalanche or snowball? Avalanche pays the highest interest first, and saves you the most money. Snowball clears the smallest balance first, and keeps you motivated. The planner runs both on your real debts. The AQERYO Debt-Free Planner. Link in bio.",
+  "save10k": "Want to save ten thousand rupees every month on a fifty thousand salary? Move your savings out on salary day, not at month end. Then track what's left to spend, every single day. The AQERYO Salary Budget Planner. Link in bio.",
+  "bills": "Missed a credit card due date again? That's a late fee, extra interest, and a hit to your credit score. See every bill before it's due, with an alert three days early. The AQERYO Salary Budget Planner. Link in bio."
  }
 }
