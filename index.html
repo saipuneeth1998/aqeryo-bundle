@@ -1822,6 +1822,7 @@ body.light .logo .logo-t{background:linear-gradient(90deg,#121834 0%,#2f4bd8 60%
 .pl-badge-new{background:#8b5cf6!important}
 .pl-badge-bundle{background:#ec4899!important}
 </style>
+<style>#planners .product-top.pl-cover,#planners .pl-cover{padding:0!important;height:auto!important;aspect-ratio:3/2;display:block!important;background:#0B0D1F!important;overflow:hidden}#planners .pl-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}#planners .product-card:hover .pl-cover img{transform:scale(1.04)}</style>
 </head>
 <body><script>try{if(document.documentElement.classList.contains("light"))document.body.classList.add("light")}catch(e){}</script>
 <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
@@ -3055,7 +3056,7 @@ d.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest
    added = date it went live (YYYY-MM-DD); planners from the last 7 days get a NEW badge
    bundle: true = shown first as the all-planners bundle */
 window.AQ_PLANNERS=[
- {name:"Debt-Free Planner", emoji:"💸", cat:"Money", desc:"Track every EMI and credit card, see the best order to pay them, and the month you'll be debt-free.", price:149, link:"https://rzp.io/rzp/aqeryo-debt-free-planner", added:"2026-12-03", chips:["EMI","Credit cards","Google Sheets + PDF"], bundle:true},
+ {name:"Debt-Free Planner", emoji:"💸", cat:"Money", desc:"Track every EMI and credit card, see the best order to pay them, and the month you'll be debt-free.", price:149, img:"/assets/planners/debt-free-planner.jpg", link:"https://rzp.io/rzp/aqeryo-debt-free-planner", added:"2026-12-03", chips:["EMI","Credit cards","Google Sheets + PDF"], bundle:true},
  /* {name:"Debt-Free Planner", emoji:"💸", cat:"Money", desc:"Track every EMI and credit card, see your payoff date, and know what to pay first.", price:149, old:299, link:"https://rzp.io/...", added:"2026-12-03", chips:["EMI","Credit cards","Google Sheets + PDF"]}, */
 ];
 (function(){
@@ -3072,7 +3073,8 @@ window.AQ_PLANNERS=[
   var old=p.old?'<span class="product-old">₹'+esc(p.old)+'</span> ':'';
   var buy=p.link?'<a class="btn pl-buy" href="'+esc(p.link)+'" target="_blank" rel="noopener">Buy now</a>':'<span class="product-chip">Coming soon</span>';
   return '<article class="product-card product-accent-'+acc[i%6]+'" data-cat="'+esc(p.cat||"")+'">'+badge+
-   '<div class="product-top"><div class="product-art pl-art"><span class="pl-emoji" aria-hidden="true">'+esc(p.emoji||"📊")+'</span>'+esc(p.name)+'</div></div>'+
+   (p.img?'<div class="product-top pl-cover"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+' preview" loading="lazy" width="1200" height="800"></div>':
+   '<div class="product-top"><div class="product-art pl-art"><span class="pl-emoji" aria-hidden="true">'+esc(p.emoji||"📊")+'</span>'+esc(p.name)+'</div></div>')+
    '<div class="product-body"><h3 class="product-title">'+esc(p.name)+'</h3><p class="pl-desc">'+esc(p.desc)+'</p><div class="product-chips">'+chips+'</div>'+
    '<div class="product-foot"><span>'+old+'<span class="pl-price">₹'+esc(p.price)+'</span></span>'+buy+'</div></div></article>';
  }
